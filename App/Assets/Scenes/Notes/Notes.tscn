@@ -11,6 +11,9 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 theme_override_constants/separation = 0
 script = ExtResource("1")
+CanMove = null
+CanResizeX = null
+CanResizeY = null
 
 [node name="Title" type="LineEdit" parent="." unique_id=43175164 groups=["Top"]]
 layout_mode = 2
@@ -32,10 +35,12 @@ size_flags_horizontal = 3
 size_flags_vertical = 3
 focus_mode = 2
 mouse_force_pass_scroll_events = false
+resource_access_flags = 31
 bbcode_enabled = true
 context_menu_enabled = true
 threaded = true
 selection_enabled = true
+resize_font_to_fit = true
 
 [node name="ScrollContainer" type="ScrollContainer" parent="." unique_id=1739256940]
 layout_mode = 2

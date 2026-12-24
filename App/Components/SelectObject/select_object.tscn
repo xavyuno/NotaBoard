@@ -1,11 +1,11 @@
-[gd_scene load_steps=2 format=3 uid="uid://1q1dx2dht2rr"]
+[gd_scene format=3 uid="uid://1q1dx2dht2rr"]
 
 [ext_resource type="Script" uid="uid://bkurnv2spihbo" path="res://App/Components/SelectObject/select_object.gd" id="1"]
 
-[node name="SelectObject" type="Node"]
+[node name="SelectObject" type="Node" unique_id=1594803203]
 script = ExtResource("1")
 
-[node name="Timer" type="Timer" parent="."]
+[node name="Timer" type="Timer" parent="." unique_id=1498322501]
 wait_time = 0.5
 one_shot = true
 

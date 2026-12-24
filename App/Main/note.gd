@@ -8,7 +8,6 @@ func _ready() -> void:
 func Refresh():
 	for i in Command.get_node("ScrollCommands/Holder").get_children():
 		i.queue_free()
-	var ID = 0
 	for i in Settings.Data["NoteCommands"].size():
 		var data : Dictionary= Settings.Data["NoteCommands"][i]
 		var butt = preload("res://App/Components/CommandBox/command_box.tscn").instantiate()

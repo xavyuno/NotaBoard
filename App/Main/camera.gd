@@ -78,13 +78,15 @@ func _physics_process(_delta: float) -> void :
 		Settings.Data["GridSnap"] = false
 	if Input.is_action_just_pressed("ResetCam"):
 		ResetCam()
-	if Input.is_action_pressed("Drag") and System.CamConditions():
+	if Input.is_action_just_pressed("Drag") and System.CamConditions():
+		User.LastCamPos = DisplayServer.mouse_get_position()
 		Travelled = true
 		Dragging = true
 		Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	if Input.is_action_just_released("Drag"):
 		Dragging = false
 		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
+		Input.warp_mouse(User.LastCamPos)
 	User.MousePos = get_local_mouse_position() + position
 
 	if Input.is_action_pressed("ZoomIn") and zoom.x <= 10 and System.CamConditions():

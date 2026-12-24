@@ -1,5 +1,7 @@
 Changelog for: v2
 Added:
+- Backtracking, side buttons switch to previous boards, ctrl + side button to return only to the parent of the board (home if there is not any)
+- Calender: Outline on selected day
 - Item options: styles for individual items can be altered
 - Editing: multiple items can be altered, including items of different types
 - Icons to the quick option buttons in settings
@@ -13,7 +15,12 @@ Added:
 - Themes: Styles can be created and applied to items, this can be used to create themes within the work enviroment, Fonts can be changed too
 
 Improved/Altered:
-- Dragging: The position of the item is set to the mouse position including the offset the mouse position was initially before dragging
+- Keybinds: Shift, Alt and Ctrl can be assigned as a keybind, instead of forcing Ctrl as the default modifier
+	Default keybinds can be removed and stay removed
+	Keybind interface improved
+- UI: the foreground has been lowered to only the item list and history
+- Dragging: when releasing drag, the position of the mouse is no longer centered but at it's last location
+- Moving item: The position of the item is set to the mouse position including the offset the mouse position was initially before dragging
 - Searching: multiple queries can be searched by adding a space between each query
 - Aplha Colors: Most of the alpha's for colors within the settings can be changed (Except background)
 - Todo: The progress bar is below the title of the todo item and can be expanded by clicking on it, this allows for a more minimalistic flow
@@ -36,13 +43,16 @@ Improved/Altered:
 	The margins when editing and preview are much closer now
 	Command like queries are possible within both the note item and settings, more info will be available in the documentation
 	An option to auto expand the notes, this removes the scroll bar and instead scales the notes item along with the text
+	The font size between the displayed text and editing text will automatically adjust if auto expand is on
 - Todo: 
 	Text within the todo item can be altered by double clicking
 	The title of the todo item is dependant on the font size, this removes the title bar stretching
 - History:
 	The history tab now saves: Changes made to an item and items added, addition to removed items
+- Backups: can be created and searched (backups also save automatically on startup and is identified by the date)
 
 Fixed:
+- Content copying/pasting conflicts between items and text within items
 - History tooltip shows a maximum of 150 letters of text as the value, so for note items, only 150 characters of the text will be displayed, this is to prevent lagging and performance decrease when notes contain large amounts of texts
 - Canvas: The drawing circle only shows when drawing in the canvas
 - Canvas: Panning with right click on a canvas no longer deletes pixels

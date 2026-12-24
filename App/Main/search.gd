@@ -31,10 +31,11 @@ func _process(_delta: float) -> void:
 		else:
 			FS.queue_free()
 			FS = null
-	if get_node("../../../Boards/" + Settings.Data["CurrentPage"]).is_in_group("NoCanvas"):
-		visible = false
-	else:
-		visible = true
+	if get_node("../../../Boards/" + Settings.Data["CurrentPage"]):
+		if get_node_or_null("../../../Boards/" + Settings.Data["CurrentPage"]).is_in_group("NoCanvas"):
+			visible = false
+		else:
+			visible = true
 	if Input.is_action_just_pressed("StartSearch"):
 		if Focued:
 			Focued = false

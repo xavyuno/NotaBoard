@@ -13,11 +13,11 @@ func _ready() -> void:
 				var task = preload("res://App/Components/DevTask/dev_task.tscn").instantiate()
 				task.button_pressed = tasks[i]
 				task.text = i
-				$List.add_child(task)
+				$Scroll/List.add_child(task)
 		else :
 			var label = Label.new()
 			label.text = "Failed to load dev notes"
-			$List.add_child(label)
+			$Scroll/List.add_child(label)
 	if Engine.is_editor_hint():
 		LoadInEditor()
 
@@ -28,10 +28,10 @@ func _process(_delta: float) -> void:
 func LoadInEditor():
 	var file = FileAccess.open("res://addons/DevTasks/tasks.txt", FileAccess.READ)
 	tasks = JSON.parse_string(file.get_pascal_string())
-	for i in $List.get_children():
+	for i in $Scroll/List.get_children():
 		i.queue_free()
 	for i in tasks.keys():
 		var task = preload("res://App/Components/DevTask/dev_task.tscn").instantiate()
 		task.button_pressed = tasks[i]
 		task.text = i
-		$List.add_child(task)
+		$Scroll/List.add_child(task)

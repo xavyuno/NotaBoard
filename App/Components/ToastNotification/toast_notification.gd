@@ -9,8 +9,8 @@ var Warning := false
 
 func _ready() -> void:
 	if Warning:
+		$Info.icon = preload("uid://dgjaer423bjs1")
 		progress.modulate = Color.RED
-	progress.modulate.a = .5
 	info.text = " " + Text
 	despawn.wait_time = Settings.Data["NotifTimeout"]
 	despawn.start()

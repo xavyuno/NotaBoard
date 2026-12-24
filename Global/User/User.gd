@@ -6,6 +6,7 @@ signal ObjectAdded
 signal ObjectRemoved
 signal SaveObjectData
 signal ChangeBoard
+signal BoardChanged
 signal StoppedSelecting
 signal Searched
 signal PreviewNotes
@@ -27,6 +28,7 @@ signal CreateNotif(message: String, warning: bool)
 signal DeleteAll
 signal SwappingTodo
 signal CallItem
+signal SearchBackup
 
 var SearchQueries := ["Note:", "Title:", "ID:", "Board:", "Type:", "Dir:", "ItemID:", "Tags:"]
 var SearchResults := []
@@ -45,6 +47,7 @@ var DrawingInCanvas := false
 
 var MousePos: Vector2
 var CamPos: Vector2
+var LastCamPos : Vector2
 var CamZoom : Vector2
 var InFocus: = false
 var DragSelecting := false
@@ -55,6 +58,7 @@ var PreviousPage: = "Home"
 var PreviousTitle: = "Home"
 var PreviousPos := Vector2.ZERO
 var Boards: = {}
+var BoardIndex := 0
 
 var MultiSelectedObjects := {}
 var MultiCopiedObjects := []

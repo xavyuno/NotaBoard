@@ -1,6 +1,8 @@
 extends Panel
 
 var ThemesPath = "user://Themes/"
+var APPLICATION_THEME = preload("uid://ddsma7l66depl")
+var APPLICATION_STYLE = preload("res://App/Resources/ApplicationStyle.tres")
 
 func _ready() -> void:
 	Customization.connect("Reload", Reload)
@@ -10,14 +12,12 @@ func _ready() -> void:
 func ApplyTheme():
 	if Settings.Data["LoadSystemTheme"]:
 		ThemeColor(Customization.Themes["Application Default"]["FontColor"])
-		var APPLICATION_THEME = preload("uid://ddsma7l66depl")
 		APPLICATION_THEME.default_font = System.LoadFont(Customization.Themes["Application Default"]["Font"])
 
 func SettingsChanged():
 	if Settings.Data["Themes"] != {}:
 		Customization.Themes.merge(Settings.Data["Themes"], true)
 	Apply("")
-	const APPLICATION_STYLE = preload("res://App/Resources/ApplicationStyle.tres")
 	APPLICATION_STYLE.copy_from_resource(Customization.Themes["Application Default"]["Style"])
 	Customization.Themes["Application Default"]["Style"] = APPLICATION_STYLE
 
@@ -133,7 +133,6 @@ func _on_open_folder_pressed() -> void:
 func _on_file_dialog_file_selected(path: String) -> void:
 	$ScrollContainer/Holder/Font/FontPath.text = path
 	if Customization.SelectedTheme == "Application Default":
-		var APPLICATION_THEME = preload("uid://ddsma7l66depl")
 		APPLICATION_THEME.default_font = System.LoadFont(path)
 	else:
 		Customization.emit_signal("ApplyCustomization", "Font")
@@ -142,7 +141,6 @@ func _on_file_dialog_file_selected(path: String) -> void:
 
 func _on_font_path_text_changed(new_text: String) -> void:
 	if Customization.SelectedTheme == "Application Default":
-		var APPLICATION_THEME = preload("uid://ddsma7l66depl")
 		APPLICATION_THEME.default_font = System.LoadFont(new_text)
 	else:
 		Customization.emit_signal("ApplyCustomization", "Font")
@@ -174,7 +172,6 @@ func ThemeColor(color):
 	if !Settings.Data["LoadSystemTheme"]:
 		return
 	System.CreateNotif("Loading Font Color...")
-	const APPLICATION_THEME = preload("uid://ddsma7l66depl")
 	for i in APPLICATION_THEME.get_color_type_list():
 		for j in APPLICATION_THEME.get_color_list(i):
 			if Settings.Data["ProgressiveLoading"]:

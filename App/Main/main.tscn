@@ -102,12 +102,13 @@ theme_override_styles/tab_hovered = SubResource("StyleBoxEmpty_yqhvp")
 theme_override_styles/tab_selected = SubResource("StyleBoxEmpty_yqhvp")
 theme_override_styles/tab_disabled = SubResource("StyleBoxEmpty_yqhvp")
 theme_override_styles/tab_focus = SubResource("StyleBoxEmpty_yqhvp")
-current_tab = 0
+current_tab = 2
 clip_tabs = false
 tabs_visible = false
 script = ExtResource("2")
 
 [node name="Home" parent="Boards" unique_id=551998953 groups=["Protect"] instance=ExtResource("3")]
+visible = false
 layout_mode = 2
 
 [node name="Settings" parent="Boards" unique_id=1383018309 instance=ExtResource("4_iuq4y")]
@@ -115,7 +116,6 @@ visible = false
 layout_mode = 2
 
 [node name="Calendar" type="Control" parent="Boards" unique_id=1532667453 groups=["NoCanvas", "Protect"]]
-visible = false
 show_behind_parent = true
 light_mask = 0
 layout_mode = 2
@@ -296,6 +296,7 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
+offset_top = 50.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -307,7 +308,6 @@ offset_right = 168.0
 offset_bottom = 696.0
 
 [node name="ItemHolder" type="ScrollContainer" parent="UI/Nodes/Holder" unique_id=1528949264]
-visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.6
@@ -320,6 +320,7 @@ size_flags_vertical = 3
 [node name="Notes" type="Button" parent="UI/Nodes/Holder/ItemHolder/Items" unique_id=921835727]
 custom_minimum_size = Vector2(0, 28)
 layout_mode = 2
+tooltip_text = "notes"
 text = "Notes"
 icon = ExtResource("8")
 expand_icon = true
@@ -411,6 +412,7 @@ expand_icon = true
 SceneItem = ExtResource("25_b6yyx")
 
 [node name="OptionsHolder" type="ScrollContainer" parent="UI/Nodes/Holder" unique_id=458539594]
+visible = false
 layout_mode = 2
 size_flags_vertical = 3
 size_flags_stretch_ratio = 0.6

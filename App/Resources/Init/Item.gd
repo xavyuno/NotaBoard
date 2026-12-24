@@ -424,7 +424,6 @@ func focus_entered(MultiSelect = false):
 	if !Selected:
 		PrevData = self.Data.duplicate(true)
 	if !(User.MultiSelecting or MultiSelect):
-		User.emit_signal("AllFocusLost")
 		DragSelected = false
 		MultiSelected = false
 		User.MultiSelectedObjects = {}

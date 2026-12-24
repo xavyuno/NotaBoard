@@ -165,13 +165,14 @@ offset_right = 1728.0
 offset_bottom = 1024.0
 theme_override_constants/side_margin = 32
 theme_override_constants/tab_separation = 4
-current_tab = 0
+current_tab = 2
 tab_0/icon = ExtResource("6_00cms")
 tab_1/icon = ExtResource("7_24wxk")
 tab_2/icon = ExtResource("8_hy4rc")
 tab_3/icon = ExtResource("10_ulpyx")
 
 [node name="Items" type="Control" parent="Holder" unique_id=1927063949]
+visible = false
 layout_mode = 2
 script = ExtResource("5_hy4rc")
 metadata/_tab_index = 0
@@ -684,7 +685,6 @@ layout_mode = 2
 text = "Load item theme on startup"
 
 [node name="User Management" type="Control" parent="Holder" unique_id=2042403600]
-visible = false
 layout_mode = 2
 script = ExtResource("17_f6bhb")
 metadata/_tab_index = 2
@@ -735,10 +735,13 @@ expand_icon = true
 anchors_preset = 0
 offset_left = 32.0
 offset_top = 348.0
-offset_right = 704.0
+offset_right = 444.0
 offset_bottom = 796.0
 script = ExtResource("20_1si8b")
 metadata/_edit_group_ = true
+
+[node name="SearchEnd" type="Timer" parent="Holder/User Management/LoadBackup" unique_id=292655706]
+wait_time = 0.5
 
 [node name="Panel" type="Panel" parent="Holder/User Management/LoadBackup" unique_id=1314934644]
 layout_mode = 1
@@ -748,20 +751,15 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Label" type="Label" parent="Holder/User Management/LoadBackup" unique_id=961907846]
-layout_mode = 0
-offset_right = 672.0
-offset_bottom = 32.0
-text = "Load Backups"
-horizontal_alignment = 1
-vertical_alignment = 1
-
 [node name="Scroll" type="ScrollContainer" parent="Holder/User Management/LoadBackup" unique_id=881708305]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = 32.0
+offset_left = 8.0
+offset_top = 60.0
+offset_right = -8.0
+offset_bottom = -60.0
 grow_horizontal = 2
 grow_vertical = 2
 
@@ -770,12 +768,52 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
 
-[node name="Refresh" type="Button" parent="Holder/User Management/LoadBackup" unique_id=1438644249]
-layout_mode = 0
-offset_left = 640.0
-offset_right = 672.0
-offset_bottom = 32.0
+[node name="HBoxContainer" type="HBoxContainer" parent="Holder/User Management/LoadBackup" unique_id=296184641]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.010000001
+anchor_top = 0.011000001
+anchor_right = 0.99000007
+anchor_bottom = 0.1
+offset_left = -0.12000036
+offset_top = 0.07199955
+offset_right = 0.1199646
+offset_bottom = 0.20000076
+metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="Holder/User Management/LoadBackup/HBoxContainer" unique_id=961907846]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Load Backups"
+vertical_alignment = 1
+
+[node name="Search" type="LineEdit" parent="Holder/User Management/LoadBackup/HBoxContainer" unique_id=1021744561]
+custom_minimum_size = Vector2(256, 0)
+layout_mode = 2
+placeholder_text = "Search"
+
+[node name="Refresh" type="Button" parent="Holder/User Management/LoadBackup/HBoxContainer" unique_id=1438644249]
+visible = false
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
 text = "R"
+
+[node name="HBoxContainer2" type="HBoxContainer" parent="Holder/User Management/LoadBackup" unique_id=1365972723]
+layout_mode = 0
+offset_left = 7.0
+offset_top = 401.0
+offset_right = 406.0
+offset_bottom = 441.0
+
+[node name="Name" type="LineEdit" parent="Holder/User Management/LoadBackup/HBoxContainer2" unique_id=379733202]
+layout_mode = 2
+size_flags_horizontal = 3
+placeholder_text = "Backup name"
+
+[node name="Create" type="Button" parent="Holder/User Management/LoadBackup/HBoxContainer2" unique_id=1801331004]
+custom_minimum_size = Vector2(44, 0)
+layout_mode = 2
+text = "Create"
 
 [node name="Acount" type="Panel" parent="Holder/User Management" unique_id=1545828426]
 layout_mode = 0
@@ -817,7 +855,6 @@ layout_mode = 2
 icon = ExtResource("19_qpo1n")
 
 [node name="SaveLoad" type="HBoxContainer" parent="Holder/User Management/Acount/Holder" unique_id=450124824]
-visible = false
 layout_mode = 2
 
 [node name="Save" type="Button" parent="Holder/User Management/Acount/Holder/SaveLoad" unique_id=577836394]
@@ -850,10 +887,10 @@ text = "Log out"
 
 [node name="Keybinds" type="Panel" parent="Holder/User Management" unique_id=1131625774]
 layout_mode = 0
-offset_left = 736.0
-offset_top = 196.0
-offset_right = 1696.0
-offset_bottom = 796.0
+offset_left = 480.0
+offset_top = 348.0
+offset_right = 703.0
+offset_bottom = 795.0
 size_flags_horizontal = 3
 script = ExtResource("21_bexr3")
 metadata/_edit_group_ = true
@@ -862,7 +899,7 @@ metadata/_edit_group_ = true
 layout_mode = 1
 anchors_preset = 10
 anchor_right = 1.0
-offset_bottom = 20.0
+offset_bottom = 45.0
 grow_horizontal = 2
 text = "Change Keybinds"
 horizontal_alignment = 1
@@ -874,7 +911,7 @@ anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 offset_left = 16.0
-offset_top = 24.0
+offset_top = 46.0
 offset_right = -16.0
 offset_bottom = -8.0
 grow_horizontal = 2
@@ -949,11 +986,12 @@ offset_bottom = 796.0
 theme_override_constants/separation = 0
 metadata/_edit_group_ = true
 
-[node name="Title" type="LineEdit" parent="Holder/About/Changelog" unique_id=50344618]
+[node name="Title" type="Label" parent="Holder/About/Changelog" unique_id=170253049]
 layout_mode = 2
 text = "Changelog"
-placeholder_text = "Title"
-editable = false
+
+[node name="Version" type="OptionButton" parent="Holder/About/Changelog" unique_id=523418806]
+layout_mode = 2
 
 [node name="ScrollContainer" type="ScrollContainer" parent="Holder/About/Changelog" unique_id=1948204862]
 layout_mode = 2
@@ -974,7 +1012,7 @@ layout_mode = 0
 offset_left = 1216.0
 offset_top = 28.0
 offset_right = 1696.0
-offset_bottom = 609.0
+offset_bottom = 797.0
 theme_override_constants/separation = 1
 script = ExtResource("24_p8odj")
 metadata/_edit_group_ = true
@@ -983,13 +1021,20 @@ metadata/_edit_group_ = true
 layout_mode = 2
 size_flags_horizontal = 0
 theme_override_colors/font_uneditable_color = Color(1, 1, 1, 1)
-text = "Possible Future Updates"
+text = "Todo list"
 placeholder_text = "Title"
 editable = false
 expand_to_text_length = true
 
-[node name="List" type="VBoxContainer" parent="Holder/About/ToDo" unique_id=1764413983]
+[node name="Scroll" type="ScrollContainer" parent="Holder/About/ToDo" unique_id=538733974]
 layout_mode = 2
+size_flags_horizontal = 17
+size_flags_vertical = 19
+
+[node name="List" type="VBoxContainer" parent="Holder/About/ToDo/Scroll" unique_id=1764413983]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 
 [node name="Feedback" type="VBoxContainer" parent="Holder/About" unique_id=411389041]
 layout_mode = 0
@@ -1116,7 +1161,11 @@ metadata/_edit_use_anchors_ = true
 [connection signal="meta_clicked" from="Holder/User Management/DisplayURL/Info" to="Holder/User Management/DisplayURL" method="_on_info_meta_clicked"]
 [connection signal="text_changed" from="Holder/User Management/DisplayURL/Key" to="Holder/User Management/DisplayURL" method="_on_key_text_changed"]
 [connection signal="pressed" from="Holder/User Management/DisplayURL/Hide" to="Holder/User Management/DisplayURL" method="_on_hide_pressed"]
-[connection signal="pressed" from="Holder/User Management/LoadBackup/Refresh" to="Holder/User Management/LoadBackup" method="_on_refresh_pressed"]
+[connection signal="timeout" from="Holder/User Management/LoadBackup/SearchEnd" to="Holder/User Management/LoadBackup" method="_on_search_end_timeout"]
+[connection signal="text_changed" from="Holder/User Management/LoadBackup/HBoxContainer/Search" to="Holder/User Management/LoadBackup" method="_on_search_text_changed"]
+[connection signal="pressed" from="Holder/User Management/LoadBackup/HBoxContainer/Refresh" to="Holder/User Management/LoadBackup" method="_on_refresh_pressed"]
+[connection signal="text_submitted" from="Holder/User Management/LoadBackup/HBoxContainer2/Name" to="Holder/User Management/LoadBackup" method="_on_name_text_submitted"]
+[connection signal="pressed" from="Holder/User Management/LoadBackup/HBoxContainer2/Create" to="Holder/User Management/LoadBackup" method="_on_create_pressed"]
 [connection signal="text_changed" from="Holder/User Management/Acount/Holder/Email" to="Holder/User Management/Acount" method="_on_email_text_changed"]
 [connection signal="text_changed" from="Holder/User Management/Acount/Holder/Password/Password" to="Holder/User Management/Acount" method="_on_password_text_changed"]
 [connection signal="pressed" from="Holder/User Management/Acount/Holder/Password/HidePassword" to="Holder/User Management/Acount" method="_on_hide_password_pressed"]

@@ -37,10 +37,11 @@ func _ready() -> void :
 	User.connect("PreviewNotes", Callable(self, "PreviewNotes"))
 	User.connect("AllFocusLost", Callable(self, "_on_notes_focus_exited"))
 	User.connect("DeleteItem", Callable(self, "DeleteItem"))
+	User.connect("BoardChanged", BoardChanged)
 	Settings.connect("SettingsChanged", UpdateText)
 
 func ApplyData():
-	$Text.fit_content = Data["AutoExpand"]
+	$Text.resize_font_to_fit = Data["AutoExpand"]
 	EditNotes(false)
 	UpdateValues(NotesText, "Note", "text")
 	UpdateText()
@@ -48,11 +49,15 @@ func ApplyData():
 	UpdateValues($Title, "TitleOn", "visible")
 	ChangeFontSize(Has("FontSize"))
 	ChangeTitleSize(Has("TitleSize"))
+	DynamicFontSize()
+
+func BoardChanged():
+	if Settings.Data["CurrentPage"] == Data["ID"]:
+		UpdateText()
 
 func mouse_entered():
 	if RichText.get_v_scroll_bar().max_value - RichText.size.y >= 0:
 		User.InFocus = true
-
 
 func mouse_exited():
 	User.InFocus = false
@@ -67,7 +72,7 @@ func ChangeFontSize(value : int):
 	RichText.add_theme_font_size_override("italics_font_size", value)
 	RichText.add_theme_font_size_override("mono_font_size", value)
 	RichText.add_theme_font_size_override("normal_font_size", value)
-	$ScrollContainer/Notes.add_theme_font_size_override("font_size", value)
+	DynamicFontSize()
 	Data["FontSize"] = value
 
 func _process(_delta: float) -> void :
@@ -76,15 +81,13 @@ func _process(_delta: float) -> void :
 	Data["Note"] = NotesText.text
 	Data["Title"] = $Title.text
 	Data["TitleOn"] = $Title.visible
-	Data["AutoExpand"] = $Text.fit_content
-	if $ScrollContainer/Notes.get_v_scroll_bar().max_value > 0:
-		$ScrollContainer.custom_minimum_size = $Text.size + Vector2(0, 48)
+	Data["AutoExpand"] = $Text.resize_font_to_fit
 	
 	QuickType("Bold", "b")
 	QuickType("Italic", "i")
 
 func QuickType(Keybind, command):
-	if Input.is_action_just_pressed(Keybind) and Input.is_action_pressed("Command") and Editing:
+	if Input.is_action_just_pressed(Keybind) and Editing:
 		RichTextUpdate(command)
 
 func EditNotes(GrabFocus = true):
@@ -93,7 +96,16 @@ func EditNotes(GrabFocus = true):
 	$ScrollContainer.visible = Editing
 	UpdateText()
 	if GrabFocus:
+		DynamicFontSize()
 		NotesText.grab_focus()
+
+func DynamicFontSize():
+	var Diff = float($ScrollContainer/Notes.text.length()) / float($Text.get_parsed_text().length())
+	Diff = clamp(Diff, 1, 3)
+	if Data["AutoExpand"]:
+		$ScrollContainer/Notes.add_theme_font_size_override("font_size", $Text.get_rendered_font_size() / Diff)
+	else:
+		$ScrollContainer/Notes.add_theme_font_size_override("font_size", $Text.get_rendered_font_size())
 
 func _on_notes_focus_exited() -> void:
 	if Selected:
@@ -134,7 +146,7 @@ func UpdateText():
 				Occurences.append(a.capitalize())
 			
 			for j in i.values()[0].split(" "):
-				Startcmd += HasCommand(j, " ")
+				Startcmd += HasCommand(j)
 			for j in reversed:
 				EndCmd += HasCommand(j, true)
 			for b in Occurences:
@@ -145,9 +157,9 @@ func UpdateText():
 					# END OF TEXT
 					EndCmd
 					)
-				Temptext = Temptext.replacen(b, 
-					Replacement
-					)
+				Temptext = Temptext.replace(" " + b + " ", " " + Replacement + " ")
+				Temptext = Temptext.replace(" " + b, " " + Replacement )
+				Temptext = Temptext.replace(b + " ", Replacement  + " ")
 	RichText.text = Temptext
 
 func HasCommand(Code : String, end = false):
@@ -159,11 +171,6 @@ func HasCommand(Code : String, end = false):
 
 func _on_text_focus_entered() -> void:
 	EditNotes(true)
-
-	if $ScrollContainer/Notes.get_v_scroll_bar().max_value > 0:
-		$ScrollContainer.custom_minimum_size = $Text.size + Vector2(0, 48)
-	else:
-		$ScrollContainer.custom_minimum_size = $Text.size
 
 func _on_text_meta_clicked(meta ) -> void:
 	for a in str(meta).to_lower().split('|'):

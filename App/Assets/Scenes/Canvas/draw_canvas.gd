@@ -46,7 +46,7 @@ func _process(_delta: float) -> void:
 	$Holder/Edit.global_position = global_position
 	$Holder/Edit.visible = !Editing
 
-func AddPixel(Pos, Size, Col, index = -1):
+func AddPixel(Pos, Size, Colour, index = -1):
 	if index == -1:
 		index = str(Data["Pixels"].size())
 	else:
@@ -54,7 +54,7 @@ func AddPixel(Pos, Size, Col, index = -1):
 	var TempData := {
 		"Pos" : Pos,
 		"Size" : Size,
-		"Col" : Col,
+		"Col" : Colour,
 		"ID" : index
 	}
 	if !Data["Pixels"].has(index):
@@ -62,7 +62,7 @@ func AddPixel(Pos, Size, Col, index = -1):
 	var Pixel = preload("res://App/Assets/Scenes/Canvas/pixel_block.tscn").instantiate()
 	Pixel.position = Pos
 	Pixel.scale = Vector2(Size, Size)
-	Pixel.modulate = Col
+	Pixel.modulate = Colour
 	Pixel.name = index
 	$DrawCanvas/View/Pixels.add_child(Pixel)
 
@@ -80,7 +80,8 @@ func Capture():
 	{
 		"Pos" : position,
 		"Size" : size,
-		"CachedImage" : ImageTexture.create_from_image(txt)
+		"CachedImage" : ImageTexture.create_from_image(txt),
+		"Dir" : "user://CanvasImages/" + str(Total)  + ".png"
 	}
 	)
 	Delete()

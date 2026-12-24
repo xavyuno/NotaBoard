@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cij0oel04k12x"]
+
+[ext_resource type="Script" uid="uid://c18v1yh8sydec" path="res://App/Components/Backup/backup.gd" id="1_qlpbm"]
+[ext_resource type="Texture2D" uid="uid://ewu4em5d8inc" path="res://App/Assets/Icons/Canvas/icons8-trash-32.png" id="2_ct1l8"]
+
+[node name="Backup" type="HBoxContainer" unique_id=1243002773]
+size_flags_horizontal = 3
+script = ExtResource("1_qlpbm")
+
+[node name="Title" type="Button" parent="." unique_id=2029397732]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="Delete" type="Button" parent="." unique_id=1960347326]
+layout_mode = 2
+icon = ExtResource("2_ct1l8")
+
+[connection signal="pressed" from="Title" to="." method="Loadbackup"]
+[connection signal="pressed" from="Delete" to="." method="DeleteBackup"]

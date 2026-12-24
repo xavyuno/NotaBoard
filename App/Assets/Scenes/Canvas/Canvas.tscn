@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bis3nmllfkujl"]
 
 [ext_resource type="Script" uid="uid://jilhc2up2k1a" path="res://App/Assets/Scenes/Canvas/draw_canvas.gd" id="1_t2je5"]
-[ext_resource type="Script" uid="uid://d3bp3e52af5oj" path="res://App/Assets/Scenes/Canvas/pixels.gd" id="2_2b32e"]
 [ext_resource type="PackedScene" uid="uid://xqq3l461dha0" path="res://App/Assets/Scenes/Canvas/draw_manager.tscn" id="3_rqedr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oot76"]
@@ -35,7 +34,6 @@ anchor_bottom = 1.0
 offset_top = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_2b32e")
 
 [node name="DrawManager" parent="DrawCanvas/View" unique_id=1509072768 instance=ExtResource("3_rqedr")]
 

@@ -10,12 +10,19 @@ func _ready() -> void:
 		$MainHolder/Title.visible = false
 		disabled = true
 		return
-	if Time.get_datetime_dict_from_system()["day"] == (Day) and Time.get_datetime_dict_from_system()["month"] == Month and Time.get_datetime_dict_from_system()["year"] == Year:
-		$BG.visible = true
 	$MainHolder/Title.text = str(Day)
 	Settings.connect("SettingsChanged", Callable(self, "SettingsChanged"))
 
 func SettingsChanged():
+	if User.SelectedDate == [Day, Month, Year]:
+		$BG.modulate = Color.WHITE
+		$BG.visible = true
+	else:
+		if Time.get_datetime_dict_from_system()["day"] == (Day) and Time.get_datetime_dict_from_system()["month"] == Month and Time.get_datetime_dict_from_system()["year"] == Year:
+			$BG.modulate = Color.LIME_GREEN
+			$BG.visible = true
+		else:
+			$BG.visible = false
 	for i in $Scroll/Holder.get_children():
 		i.queue_free()
 	if !User.SavedEvents.has(System.DateToString([Day, Month, Year])):

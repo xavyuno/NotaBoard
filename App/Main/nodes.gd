@@ -3,12 +3,38 @@ extends Control
 @onready var history: ItemList = $Holder/History / HistoryHolder / History
 
 func _ready() -> void :
+	User.connect("ObjectAdded", Callable(self, "ObjAdded"))
+	User.connect("ObjectRemoved", Callable(self, "ObjRemoved"))
+	User.connect("ChangeBoard", Callable(self, "ChangedBoard"))
+	User.connect("ApplySaveFile", Callable(self, "ApplySaveFile"))
+	User.connect("ItemChanged", Callable(self, "ItemChanged"))
 	Settings.OriginalData = Settings.Data.duplicate(true)
 	Customization.OriginalData = [Customization.Themes.duplicate(true), Customization.Config.duplicate(true)]
 	Settings.connect("SettingsChanged", Callable(self, "SettingsChanged"))
 	Init()
-	System.SwitchBoard(Settings.Data["CurrentPage"], Settings.Data["PageTitle"])
+	System.SwitchBoard(Settings.Data["CurrentPage"], Settings.Data["PageTitle"], false, false)
 	User.connect("DeleteAll", DeleteAll)
+
+func UserArgs():
+	var userArg = OS.get_cmdline_user_args()
+	for i in userArg:
+		var key = i.replace("-", "")
+		var value = null
+		if key.contains("="):
+			value = key.split("=")[1]
+			key = key.split("=")[0]
+
+		match key.to_lower():
+			"test":
+				User.TestingMode = CheckValue(value)
+		if Settings.Data.has(key):
+			Settings.Data[key] = CheckValue(value, null)
+
+func CheckValue(value, type = TYPE_BOOL):
+	if type:
+		return type_convert(value, type)
+	else:
+		return value
 
 func SettingsChanged():
 	$Holder/History.visible = Settings.Data["HistoryCollapsed"]
@@ -32,27 +58,21 @@ func DeleteAll():
 			i.queue_free()
 	User.emit_signal("ChangeBoard", "Home", "Home", "", Settings.Data["CamPosHome"], Settings.Data["CamZoomHome"])
 
-func Init():
+func Init(LoadFromData = false):
+	User.StillLoading = true
 	get_parent().visible = true
-	User.connect("ObjectAdded", Callable(self, "ObjAdded"))
-	User.connect("ObjectRemoved", Callable(self, "ObjRemoved"))
-	User.connect("ChangeBoard", Callable(self, "ChangedBoard"))
-	User.connect("ApplySaveFile", Callable(self, "ApplySaveFile"))
-	User.connect("ItemChanged", Callable(self, "ItemChanged"))
 
 	var Settingsfile = System.LoadFile(System.MAINDIR + System.SETTINGSFILE + System.EXTENSION)
-	if Settingsfile:
+	if Settingsfile and !LoadFromData:
 		var data = Settingsfile
 		if !(data is Dictionary):
 			print("Error loading settings File!")
 			System.BackupAll()
 		else:
 			Settings.Data.merge(data, true)
-	Settings.emit_signal("SettingsChanged")
-	User.emit_signal("ChangedOptionsBar")
 
 	var fileHistory = System.LoadFile(System.MAINDIR + System.HISTORYFILE + System.EXTENSION)
-	if fileHistory:
+	if fileHistory and !LoadFromData:
 		var data = fileHistory
 		if !(data is Array):
 			print("Error loading History File!")
@@ -60,16 +80,7 @@ func Init():
 		else:
 			User.History = data
 			for i in User.History:
-				var txt = ""
-				for j in i["Data"].keys():
-					txt += str(j) + " : " + str(i["Data"][j]).substr(0, 150) + "\n"
-				if i["Data"]["Type"] != "Line":
-					if Settings.Data["ProgressiveLoading"]:
-						await get_tree().create_timer(User.LoadDur).timeout
-					var img = get_node("Holder/ItemHolder/Items/" + i["Data"]["Type"]).icon
-					history.add_item(i["Action"] + " Item " + str(i["ID"]) + ":\n" 
-					+ txt
-					, img)
+				AddHistory(i["Action"], i["Data"], false)
 
 	var fileSave = System.LoadFile(System.MAINDIR + System.SAVEFILE + System.EXTENSION)
 	if fileSave:
@@ -78,7 +89,8 @@ func Init():
 			print("Error loading Save File!")
 			System.BackupAll()
 		else :
-			User.StoredHistory = data
+			if !LoadFromData:
+				User.StoredHistory = data
 			for i in User.StoredHistory:
 				if Settings.Data["ProgressiveLoading"]:
 					await get_tree().create_timer(User.LoadDur).timeout
@@ -98,11 +110,21 @@ func Init():
 		for i in $"../../Boards".get_children():
 			if int(i.name) > Settings.Data["TotalBoards"]:
 				Settings.Data["TotalBoards"] = int(i.name) + 1
+	
+	UserArgs()
+	if !Settings.Data["UserEstablished"]:
+		User.emit_signal("ForceUpdateID")
+		for i in Settings.Data["SavedKeybinds"].keys():
+			Settings.Data["SavedKeybinds"][i] = InputMap.action_get_events(i)
+		Settings.Data["UserEstablished"] = true
+	else:
+		for i in Settings.Data["SavedKeybinds"].keys():
+			InputMap.action_erase_events(i)
 	Customization.emit_signal("ApplyCustomization", "")
 	Customization.emit_signal("Reload")
 	Customization.emit_signal("ApplyTheme")
-	if !Settings.Data["UserEstablished"]:
-		User.emit_signal("ForceUpdateID")
+	Settings.emit_signal("SettingsChanged")
+	User.emit_signal("ChangedOptionsBar")
 
 func ApplySaveFile():
 	User.StillLoading = true
@@ -115,7 +137,26 @@ func ApplySaveFile():
 		if !i.is_in_group("Protect"):
 			i.queue_free()
 
-	Init()
+	Init(true)
+
+func AddHistory(type, data, saving = true):
+	var txt = ""
+	for j in data.keys():
+		txt += str(j) + " : " + str(data[j]).substr(0, 150) + "\n"
+	if data["Type"] != "Line":
+		if Settings.Data["ProgressiveLoading"]:
+			await get_tree().create_timer(User.LoadDur).timeout
+		var img = get_node("Holder/ItemHolder/Items/" + data["Type"]).icon
+		history.add_item(type + " Item " + str(data["ID"]) + ":\n" 
+		+ txt
+		, img)
+	if saving:
+		User.History.append({
+				"ID" : data["ItemID"],
+				"Action" : type,
+				"Data" : data
+			}
+		)
 
 func _process(_delta: float) -> void :
 	User.SidePanelVisible = visible
@@ -129,9 +170,9 @@ func _process(_delta: float) -> void :
 	if Input.is_action_just_released("MultiSelect"):
 		User.MultiSelecting = false
 
-	if Input.is_action_just_pressed("Undo") and history.item_count >= 1 and !User.InFocus:
+	if Input.is_action_just_pressed("Undo") and history.item_count >= 1 and System.CamConditions():
 		LastAction(history.item_count - 1)
-	if Input.is_action_just_pressed("Copy") and !User.InFocus:
+	if Input.is_action_just_pressed("Copy") and System.CamConditions():
 		if User.SelectedObject:
 			User.CopiedObject = get_node(User.SelectedObject).Data
 		if User.MultiSelectedObjects.size() >= 1:
@@ -139,7 +180,7 @@ func _process(_delta: float) -> void :
 			for i in User.MultiSelectedObjects:
 				User.MultiCopiedObjects.append(get_node(i).Data)
 			User.MultiSelectedObjects = {}
-	if Input.is_action_just_pressed("Cut") and !User.InFocus:
+	if Input.is_action_just_pressed("Cut") and System.CamConditions():
 		if User.SelectedObject:
 			User.CopiedObject = get_node(User.SelectedObject).Data
 			get_node(User.SelectedObject).queue_free()
@@ -151,7 +192,7 @@ func _process(_delta: float) -> void :
 				get_node(i).queue_free()
 			User.MultiSelectedObjects = {}
 		User.emit_signal("ItemFocusLost")
-	if Input.is_action_just_pressed("Paste") and !User.InFocus and !get_node("../../Boards/" + Settings.Data["CurrentPage"]).is_in_group("NoCanvas"):
+	if Input.is_action_just_pressed("Paste") and System.CamConditions() and !get_node("../../Boards/" + Settings.Data["CurrentPage"]).is_in_group("NoCanvas"):
 		if User.CopiedObject:
 			var TempData = User.CopiedObject
 			TempData["Pos"] = User.MousePos
@@ -159,7 +200,8 @@ func _process(_delta: float) -> void :
 			initObj(TempData, true)
 		elif User.MultiSelectedObjects.size() >= 1:
 			for i in User.MultiSelectedObjects:
-				initObj(get_node(i).Data, true)
+				if get_node(i):
+					initObj(get_node(i).Data, true)
 		elif User.MultiCopiedObjects.size() >= 1:
 			for i in User.MultiCopiedObjects:
 				initObj(i, true)
@@ -202,35 +244,13 @@ func initObj(data, updateHistory = true, previwing = false):
 
 func ObjAdded(data, updateHistory : bool):
 	if updateHistory:
-		var img = get_node("Holder/ItemHolder/Items/" + data["Type"]).icon
-		history.add_item("Added Item " + str(Settings.Data["TotalItems"] + 1) + ":" + JSON.stringify(data, "\t", false, true), img)
-		User.History.append(
-			{
-				"ID" : data["ItemID"],
-				"Action" : "Added",
-				"Data" : data
-			}
-		)
+		AddHistory("Added",data)
 
 func ObjRemoved(data):
-	var img = get_node("Holder/ItemHolder/Items/" + data["Type"]).icon
-	history.add_item("Removed Item " + str(data["ItemID"]) + ":" + JSON.stringify(data, "\t", false, true), img)
-	User.History.append({
-			"ID" : data["ItemID"],
-			"Action" : "Removed",
-			"Data" : data
-		}
-	)
+	AddHistory("Removed", data)
 
 func ItemChanged(data):
-	var img = get_node("Holder/ItemHolder/Items/" + data["Type"]).icon
-	history.add_item("Changed Item " + str(data["ItemID"]) + ":" + JSON.stringify(data, "\t", false, true), img)
-	User.History.append({
-			"ID" : data["ItemID"],
-			"Action" : "Changed",
-			"Data" : data
-		}
-	)
+	AddHistory("Changed", data)
 
 func _on_history_item_activated(_index: int) -> void :
 	for i in history.get_selected_items():

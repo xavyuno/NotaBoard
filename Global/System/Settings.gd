@@ -60,12 +60,14 @@ var Data = {
 	"TotalItems" : 0,
 	"NoteCommands" : [],
 	"LastSettings" : 0,
-	"NotifTimeout" : 2.5,
+	"NotifTimeout" : 5,
 	"HistoryCollapsed" : true,
 	"Themes" : {},
 	"ConfigStyles" : {},
 	"UserEstablished": false,
 	"ShareAPI": "",
 	"LoadSystemTheme" : true,
-	"LoadCustomThemes": true
+	"LoadCustomThemes": true,
+	"BoardBack" : [],
+	"BoardForward" : []
 }

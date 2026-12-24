@@ -8,6 +8,9 @@ func _ready() -> void:
 	User.connect("ItemFocusLost", Callable(self, "ItemFocusLost"))
 	visible = false
 
+func ShowState(state, nodeName):
+	get_node("Items/" + nodeName).text = get_node("Items/" + nodeName).name + ": " + str(state)
+
 func DeletePressed():
 	for i in User.MultiSelectedObjects.keys():
 		for j in User.MultiSelectedObjects[i]:
@@ -25,16 +28,19 @@ func TitlePressed():
 	for i in System.GetItemFromList(["Notes", "ToDo"]):
 		if get_node(i).has_node("Title"):
 			get_node(i).get_node("Title").visible = !get_node(i).get_node("Title").visible
+			ShowState(get_node(i).get_node("Title").visible, "Title")
 		else :
 			get_node(i).get_node("Top/Title").visible = !get_node(i).get_node("Top/Title").visible
-		Customization.emit_signal("ApplyCustomization")
+			ShowState(get_node(i).get_node("Top/Title").visible, "Title")
+		Customization.emit_signal("ApplyCustomization", "Style")
+	
 
 func NotePressed():
 	for i in System.GetItemFromList(["Notes"]):
 		get_node(i).get_node("Preview").visible = !get_node(i).get_node("Preview").visible
 
 func DirectoryPressed():
-	for i in System.GetItemFromList(["Notes"]):
+	for i in System.GetItemFromList(["File"]):
 		var dirarray: Array = get_node(i).Data["Dir"].split("/")
 		$"../../FileDialog".current_dir = get_node(i).Data["Dir"].trim_suffix(dirarray[dirarray.size() - 1])
 		$"../../FileDialog".popup(Rect2(0, 0, 600, 600))
@@ -94,11 +100,14 @@ func ItemFocused(path : NodePath):
 			var but = Button.new()
 			but.name = Options[i]
 			but.text = Options[i]
+			
 			$Items.get_child(0).add_sibling(but)
 			but.connect("pressed", Callable(self, but.name + "Pressed"))
 			but.tooltip_text = but.name
 		else:
 			$Items.get_node(Options[i]).visible = true
+		if get_node(path).Data.has(Options[i]) and Options[i] in ["Progress", "AutoExpand", "Title"]:
+			ShowState(get_node(path).Data[Options[i]], Options[i])
 	
 	#Select style
 	$Items/SelectStyle/Style.clear()
@@ -173,6 +182,7 @@ func GoToPressed():
 func ProgressPressed():
 	for i in System.GetItemFromList(["ToDo"]):
 		get_node(i).get_node("Top/Progress").visible = !get_node(i).get_node("Top/Progress").visible
+		ShowState(get_node(i).get_node("Top/Progress").visible, "Progress")
 
 func ValidateValue(Nodepath, value, parameter, change = ""):
 	change = str(change)
@@ -210,15 +220,18 @@ func _on_board_name_text_changed(new_text: String) -> void:
 		get_node(i).SetTitle(new_text)
 
 func _on_add_pressed() -> void:
-	for i in User.MultiSelectedObjects.keys():
-		for j in User.MultiSelectedObjects[i]:
-			get_node(j).AddTag($Items/Tags/Options/Input.text)
-			ReloadTags()
+	if $Items/Tags/Options/Input.text != "":
+		for i in User.MultiSelectedObjects.keys():
+			for j in User.MultiSelectedObjects[i]:
+				get_node(j).AddTag($Items/Tags/Options/Input.text)
+				ReloadTags()
+	else:
+		System.CreateNotif("Can not add empty tag", true)
 
 func AutoExpandPressed():
 	for i in System.GetItemFromList(["Notes"]):
-		get_node(i).get_node("Text").fit_content = !get_node(i).get_node("Text").fit_content
-
+		get_node(i).get_node("Text").resize_font_to_fit = !get_node(i).get_node("Text").resize_font_to_fit
+		ShowState(get_node(i).get_node("Text").resize_font_to_fit, "AutoExpand")
 
 func _on_style_item_selected(index: int) -> void:
 	for i in User.MultiSelectedObjects.keys():

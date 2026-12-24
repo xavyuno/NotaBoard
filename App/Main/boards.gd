@@ -4,11 +4,6 @@ func _ready() -> void :
 	User.connect("ChangeBoard", Callable(self, "ChangeBoard"))
 	User.connect("SaveObjectData", Callable(self, "saveItems"))
 	User.connect("ForceUpdateID", Callable(self, "ForceUpdateID"))
-	var userArg = OS.get_cmdline_user_args()
-	for i in userArg:
-		var filteredCMD = i.to_lower().replace("-", "")
-		if filteredCMD == "test":
-			User.TestingMode = true
 
 func ForceUpdateID():
 	Settings.Data["TotalItems"] = 0
@@ -43,6 +38,8 @@ func ChangeBoard(Board: String, Title: String, _ID = "", _CamPos = Vector2(640, 
 	for i in get_tab_count():
 		if get_tab_control(i).name == Board:
 			current_tab = i
+			User.PreviousTitle = Settings.Data["PageTitle"]
+			User.PreviousPage = Settings.Data["CurrentPage"]
 			Settings.Data["CurrentPage"] = Board
 			Settings.Data["PageTitle"] = Title
 			Found = true
