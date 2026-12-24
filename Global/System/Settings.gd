@@ -9,6 +9,8 @@ var AvailableQuickOptions := [
 	"Hide"
 ]
 
+var OriginalData := {}
+
 var Data = {
 	"BackgroundCol": Color.ROYAL_BLUE,
 	"UpdatePath": "user://TaskManager.exe",
@@ -17,17 +19,17 @@ var Data = {
 	"OptionsEnabled": false,
 	"ShowCenter": true,
 	"QuickOptions": ["Hide", "Calendar", "ResetCam"],
-	"DefaultFontSize": 15,
-	"DefaultTitleSize": 15,
+	"DefaultFontSize": 20,
+	"DefaultTitleSize": 25,
 	"UrlAPIKey": "",
 	"ProgressiveLoading": false,
 	"TotalBoards": 0,
-	"SelectCol": Color.BLACK,
+	"SelectCol": Color(0.0, 0.0, 0.0, 0.5),
 	"CanSelectCol": true,
-	"DragCol": Color.WHITE,
+	"DragCol": Color(1.0, 1.0, 1.0, 0.5),
 	"GridSnap": false,
 	"GridSize": 16,
-	"GridCol": Color.WHITE,
+	"GridCol": Color(1.0, 1.0, 1.0, 0.5),
 	"CamPosHome": Vector2(640, 352),
 	"CamPosSettings": Vector2(840, 504),
 	"CamPosCalendar": Vector2(640, 352),
@@ -52,7 +54,20 @@ var Data = {
 	},
 	"ToolbarVisible" : true,
 	"DebugMode" : false,
-	"OverrideText" : [],
 	"CurrentPage" : "Home",
 	"PageTitle" : "Home",
+	"FrequentlySearched" : [],
+	"TotalItems" : 0,
+	"NoteCommands" : [],
+	"LastSettings" : 0,
+	"NotifTimeout" : 5,
+	"HistoryCollapsed" : true,
+	"Themes" : {},
+	"ConfigStyles" : {},
+	"UserEstablished": false,
+	"ShareAPI": "",
+	"LoadSystemTheme" : true,
+	"LoadCustomThemes": true,
+	"BoardBack" : [],
+	"BoardForward" : []
 }

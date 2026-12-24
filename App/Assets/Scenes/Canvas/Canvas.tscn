@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://bis3nmllfkujl"]
 
 [ext_resource type="Script" uid="uid://jilhc2up2k1a" path="res://App/Assets/Scenes/Canvas/draw_canvas.gd" id="1_t2je5"]
-[ext_resource type="Script" uid="uid://d3bp3e52af5oj" path="res://App/Assets/Scenes/Canvas/pixels.gd" id="2_2b32e"]
 [ext_resource type="PackedScene" uid="uid://xqq3l461dha0" path="res://App/Assets/Scenes/Canvas/draw_manager.tscn" id="3_rqedr"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_oot76"]
@@ -35,7 +34,6 @@ anchor_bottom = 1.0
 offset_top = -4.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("2_2b32e")
 
 [node name="DrawManager" parent="DrawCanvas/View" unique_id=1509072768 instance=ExtResource("3_rqedr")]
 
@@ -44,11 +42,13 @@ layout_mode = 2
 
 [node name="Edit" type="Button" parent="Holder" unique_id=1729543455]
 layout_mode = 1
-anchors_preset = -1
+anchors_preset = 15
 anchor_right = 1.0
-offset_top = -255.0
-offset_bottom = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
 theme_override_styles/normal = SubResource("StyleBoxEmpty_oot76")
+metadata/_edit_use_anchors_ = true
 
 [node name="Timer" type="Timer" parent="Holder" unique_id=508969924]
 wait_time = 0.5

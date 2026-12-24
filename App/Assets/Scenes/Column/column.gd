@@ -10,7 +10,8 @@ var Data: = {
 	"Items": [], 
 	"ID": "Home",
 	"ItemID" : "",
-	"Tags" : []
+	"Tags" : [],
+	"Style" : ""
 }
 
 var Options := [
@@ -19,7 +20,7 @@ var Options := [
 
 var MouseIndropBar = false
 
-func _process(delta: float) -> void :
+func _process(_delta: float) -> void :
 	Data["Pos"] = position
 	Data["Size"] = size
 	Data["Title"] = $Title.text
@@ -33,10 +34,15 @@ func _process(delta: float) -> void :
 
 func _ready() -> void :
 	initItem()
+	ApplyData()
 	User.connect("StoppedDragging", Callable(self, "StoppedDragging"))
+
+func ApplyData():
+	for i in $Items.get_children():
+		i.queue_free()
 	UpdateValues($Title, "Title", "text")
 	for i in Data["Items"]:
-		if Settings.ProgressiveLoading:
+		if Settings.Data["ProgressiveLoading"]:
 			await get_tree().create_timer(User.LoadDur).timeout
 		InitObjectData(i)
 
@@ -65,7 +71,7 @@ func InitObject(object):
 	$Items.add_child(item)
 	item.InColumn = true
 	Data["Items"].append(item.Data)
-	User.TotalItems += 1
+	Settings.Data["TotalItems"] += 1
 	item.custom_minimum_size = Vector2(96, 96)
 
 func StoppedDragging():

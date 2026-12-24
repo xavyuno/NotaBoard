@@ -1,1 +1,3 @@
-Command
+StyleBoxFlat
+Theme
+StyleBoxEmpty

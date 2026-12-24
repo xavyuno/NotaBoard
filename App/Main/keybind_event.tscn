@@ -3,27 +3,29 @@
 [ext_resource type="Script" uid="uid://uee75d3t8eh2" path="res://App/Main/keybind_event.gd" id="1_1jiuv"]
 
 [node name="KeybindEvent" type="HBoxContainer" unique_id=714310801]
+offset_right = 312.0
+offset_bottom = 80.0
 script = ExtResource("1_1jiuv")
 
-[node name="Title" type="Label" parent="." unique_id=1374768931]
-custom_minimum_size = Vector2(0, 28)
+[node name="Title" type="FoldableContainer" parent="." unique_id=1824612950]
 layout_mode = 2
-size_flags_horizontal = 4
-size_flags_vertical = 0
-text = "Bold"
-horizontal_alignment = 1
-vertical_alignment = 1
+size_flags_horizontal = 19
+title = "Title"
 
-[node name="Add" type="Button" parent="." unique_id=30237592]
-propagate_maximum_size = true
+[node name="Add" type="Button" parent="Title" unique_id=30237592]
+custom_minimum_size = Vector2(25, 0)
+custom_maximum_size = Vector2(-1, 25)
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-text = "Add"
+offset_transform_enabled = true
+offset_transform_position = Vector2(3, -30)
+offset_transform_visual_only = false
+text = "+"
 
-[node name="Holder" type="VBoxContainer" parent="." unique_id=200640361]
+[node name="Holder" type="VBoxContainer" parent="Title" unique_id=200640361]
 layout_mode = 2
 size_flags_horizontal = 3
 alignment = 2
 
-[connection signal="pressed" from="Add" to="." method="_on_add_pressed"]
+[connection signal="pressed" from="Title/Add" to="." method="_on_add_pressed"]

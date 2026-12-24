@@ -11,18 +11,27 @@ func _ready() -> void :
 	for i in get_children():
 		i.visible = false
 
-func _physics_process(delta: float) -> void:
+func _process(_delta: float) -> void:
+	# keep logs of boards visited and go back/forward accordingly
+	if Input.is_action_just_pressed("Next") and !Settings.Data["BoardForward"].is_empty():
+		var board = Settings.Data["BoardForward"].pop_back()
+		Settings.Data["BoardBack"].append(Settings.Data["CurrentPage"])
+		System.SwitchBoard(board, "", false, false)
+	if Input.is_action_just_pressed("Previous") and !Settings.Data["BoardBack"].is_empty():
+		var board = Settings.Data["BoardBack"].pop_back()
+		Settings.Data["BoardForward"].append(Settings.Data["CurrentPage"])
+		System.SwitchBoard(board, "", false, false)
 	if Input.is_action_just_pressed("PreviousBoard"):
 		if PrevID != "":
 			System.SwitchBoard(PrevID, PrevTitle)
 		else:
 			System.SwitchBoard("Home")
 
-func ChangedBoard(Board: String, Title: String, ID = "", CamPos = Vector2(640, 352), CamZoom = 1):
-	User.PreviousPage = PrevID
-	User.PreviousTitle = PrevTitle
+func ChangedBoard(Board: String, Title: String, ID = "", _CamPos = Vector2(640, 352), _CamZoom = 1):
+	User.emit_signal("CreateNotif", "Switched to " + Title)
 	User.emit_signal("AllFocusLost")
-	if get_node("../../../Boards/" + Board).is_in_group("NoCanvas"):
+	User.MultiSelectedObjects = {}
+	if get_node("../../../Boards/" + Board).is_in_group("NoCanvas") or Board in ["Settings", "Calendar"]:
 		home.visible = true
 		home.text = "Home"
 		previous.visible = false
